@@ -1,0 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Warm Talbina Brand Palette */
+    --background: 40 33% 97%;
+    --foreground: 25 30% 15%;
+
+    --card: 40 30% 95%;
+    --card-foreground: 25 30% 15%;
+
+    --popover: 40 33% 97%;
+    --popover-foreground: 25 30% 15%;
+
+    /* Warm wheat / beige */
+    --primary: 35 60% 52%;
+    --primary-foreground: 40 33% 97%;
+
+    /* Rich brown / grain gold */
+    --secondary: 30 45% 30%;
+    --secondary-foreground: 40 33% 97%;
+
+    /* Soft cream muted */
+    --muted: 35 25% 90%;
+    --muted-foreground: 25 20% 45%;
+
+    /* Earthy accent */
+    --accent: 38 55% 70%;
+    --accent-foreground: 25 30% 15%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 35 20% 85%;
+    --input: 35 20% 88%;
+    --ring: 35 60% 52%;
+
+    --radius: 0.5rem;
+
+    /* Custom brand colors */
+    --wheat: 40 50% 85%;
+    --grain-gold: 38 70% 55%;
+    --earth-brown: 25 35% 25%;
+    --cream: 45 40% 96%;
+    --warm-beige: 35 30% 92%;
+    
+    /* Sidebar */
+    --sidebar-background: 40 30% 95%;
+    --sidebar-foreground: 25 30% 15%;
+    --sidebar-primary: 35 60% 52%;
+    --sidebar-primary-foreground: 40 33% 97%;
+    --sidebar-accent: 35 25% 90%;
+    --sidebar-accent-foreground: 25 30% 15%;
+    --sidebar-border: 35 20% 85%;
+    --sidebar-ring: 35 60% 52%;
+  }
+
+  .dark {
+    --background: 25 25% 10%;
+    --foreground: 40 25% 92%;
+
+    --card: 25 22% 14%;
+    --card-foreground: 40 25% 92%;
+
+    --popover: 25 25% 10%;
+    --popover-foreground: 40 25% 92%;
+
+    --primary: 38 55% 55%;
+    --primary-foreground: 25 25% 10%;
+
+    --secondary: 35 30% 25%;
+    --secondary-foreground: 40 25% 92%;
+
+    --muted: 25 20% 20%;
+    --muted-foreground: 35 20% 65%;
+
+    --accent: 35 40% 35%;
+    --accent-foreground: 40 25% 92%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 40 25% 92%;
+
+    --border: 25 18% 22%;
+    --input: 25 18% 22%;
+    --ring: 38 55% 55%;
+
+    --wheat: 35 25% 25%;
+    --grain-gold: 38 50% 45%;
+    --earth-brown: 30 20% 70%;
+    --cream: 25 15% 15%;
+    --warm-beige: 25 18% 18%;
+
+    --sidebar-background: 25 22% 12%;
+    --sidebar-foreground: 40 25% 92%;
+    --sidebar-primary: 38 55% 55%;
+    --sidebar-primary-foreground: 25 25% 10%;
+    --sidebar-accent: 25 20% 20%;
+    --sidebar-accent-foreground: 40 25% 92%;
+    --sidebar-border: 25 18% 22%;
+    --sidebar-ring: 38 55% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply py-16 md:py-24;
+  }
+
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .card-hover {
+    @apply transition-all duration-200 hover:border-primary/50 hover:scale-[1.02];
+  }
+
+  .btn-hover {
+    @apply transition-all duration-200 hover:scale-[1.02] active:scale-[0.98];
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
